@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1efe9">
+<title>The Best Poker. Online.</title>
+<style>
+:root{
+  --paper:#f1efe9; --ink:#101820; --blue:#2347d5; --blue2:#1937ad;
+  --acid:#d9ff54; --muted:#68717a; --line:rgba(16,24,32,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+.page{min-height:100svh;overflow:hidden;position:relative}
+.topbar{height:82px;padding:0 5.2vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.brand-mark{width:23px;height:23px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:15px}
+.top-note{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero{max-width:1600px;margin:auto;min-height:calc(100svh - 82px);padding:7vh 5.2vw 6vh;display:grid;grid-template-columns:minmax(420px,.92fr) minmax(500px,1.08fr);gap:4vw;align-items:center}
+.copy{position:relative;z-index:1;padding:1rem 0}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.28em;font-weight:800;text-transform:uppercase;color:var(--blue);margin-bottom:38px}
+.eyebrow:before{content:"";width:38px;height:1px;background:var(--blue)}
+h1{font-size:clamp(58px,7.1vw,112px);line-height:.91;letter-spacing:-.085em;margin:0 0 34px;font-weight:780;max-width:720px}
+h1 span{display:block;color:var(--blue)}
+.proof{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 38px}
+.proof span{border:1px solid var(--line);padding:12px 15px;font-size:11px;font-weight:650;letter-spacing:.015em;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.25)}
+.proof span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.sub{font-size:15px;color:#4f5962;margin:0 0 27px;letter-spacing:-.02em}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:38px;min-width:220px;padding:19px 22px;background:var(--blue);color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-3px);background:var(--blue2)}
+.cta b{font-size:20px;font-weight:400;line-height:10px}
+.visual{min-height:570px;height:min(68vh,720px);position:relative;display:grid;place-items:center}
+.visual:before{content:"";position:absolute;width:min(40vw,570px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(35,71,213,.22);right:7%;top:7%}
+.visual:after{content:"";position:absolute;width:min(32vw,450px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(35,71,213,.15);right:14%;top:14%}
+.stage{position:absolute;inset:7% 0 5% 5%;background:var(--blue);clip-path:polygon(12% 0,100% 9%,88% 100%,0 87%);box-shadow:24px 28px 0 rgba(16,24,32,.08)}
+.stage-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:42px 42px;clip-path:polygon(12% 0,100% 9%,88% 100%,0 87%)}
+.card{position:absolute;width:34%;aspect-ratio: .70;background:#f7f5ef;border:1px solid rgba(16,24,32,.16);box-shadow:18px 24px 40px rgba(5,13,44,.28);padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.card.one{left:20%;top:22%;transform:rotate(-13deg);z-index:2}
+.card.two{right:16%;top:29%;transform:rotate(11deg);z-index:3}
+.card .rank{font-family:Georgia,serif;font-size:clamp(30px,4vw,58px);line-height:.8}
+.card .suit{font-family:Georgia,serif;font-size:clamp(46px,6vw,88px);align-self:flex-end;line-height:.8}
+.card.two .rank,.card.two .suit{color:#d84a3c}
+.card .micro{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#77808a}
+.chip-stack{position:absolute;right:13%;bottom:17%;z-index:4;display:flex;gap:8px;transform:rotate(-17deg)}
+.chip{width:75px;height:75px;border-radius:50%;background:var(--acid);border:7px dashed #18202a;outline:2px solid var(--acid);box-shadow:0 12px 22px rgba(0,0,0,.25);display:grid;place-items:center;color:#101820;font-size:10px;font-weight:900;letter-spacing:.08em}
+.chip:nth-child(2){transform:translateY(-12px)}
+.chip:nth-child(3){transform:translateY(-24px)}
+.vertical{position:absolute;right:4%;top:17%;writing-mode:vertical-rl;color:rgba(255,255,255,.72);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+.index{position:absolute;left:9%;bottom:11%;color:rgba(255,255,255,.75);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.corner{position:absolute;left:0;bottom:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 5.2vw 24px;color:#78818a;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.corner .line{height:1px;background:var(--line);flex:1;margin:0 18px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:7vh;gap:2rem}
+ .copy{padding:0}
+ .visual{height:520px;min-height:420px}
+ .stage{inset:4% 3% 5% 3%}
+ .visual:before{width:75vw;right:5%}.visual:after{width:60vw;right:12%}
+ h1{font-size:clamp(58px,12vw,100px)}
+ .corner{position:relative;padding-top:25px}
+}
+@media(max-width:520px){
+ .topbar{height:66px;padding:0 22px}.top-note{font-size:8px}
+ .hero{padding:55px 22px 35px;gap:0}
+ .eyebrow{margin-bottom:27px}
+ h1{font-size:clamp(54px,14vw,76px);margin-bottom:26px}
+ .proof{gap:7px;margin-bottom:27px}
+ .proof span{padding:10px 11px;font-size:10px}
+ .sub{font-size:14px}
+ .visual{height:390px;min-height:390px;margin:10px -8px 0}
+ .card{padding:11px;width:36%}
+ .chip{width:53px;height:53px;border-width:5px;font-size:8px}
+ .corner{padding:20px 22px;font-size:8px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">♠</span><span>The Best Poker. Online.</span></div>
+    <div class="top-note">A sharper way to play</div>
+  </header>
+
+  <main class="hero">
+    <section class="copy">
+      <div class="eyebrow">The best poker. Online.</div>
+      <h1>The Best Poker.<span>Online.</span></h1>
+      <div class="proof">
+        <span>Real Players</span>
+        <span>Play 24/7</span>
+        <span>Any Device</span>
+      </div>
+      <p class="sub">Premium Online Poker</p>
+      <a class="cta" href="#join" aria-label="Play now">PLAY NOW <b>↗</b></a>
+    </section>
+
+    <section class="visual" aria-label="Poker-inspired graphic">
+      <div class="stage"></div><div class="stage-grid"></div>
+      <div class="vertical">The best poker. Online.</div>
+      <div class="index">01 / The table is yours</div>
+      <div class="card one">
+        <div><div class="rank">A</div><div class="micro">Ace</div></div>
+        <div class="suit">♠</div>
+      </div>
+      <div class="card two">
+        <div><div class="rank">K</div><div class="micro">King</div></div>
+        <div class="suit">♥</div>
+      </div>
+      <div class="chip-stack">
+        <div class="chip">POKER</div><div class="chip">POKER</div><div class="chip">POKER</div>
+      </div>
+    </section>
+  </main>
+  <footer class="corner"><span>Premium Online Poker</span><span class="line"></span><span>Play your way</span></footer>
+</div>
+</body>
+</html>
